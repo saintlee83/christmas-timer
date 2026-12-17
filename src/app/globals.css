@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root { color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  overscroll-behavior: none;
+}
+
+.winter-sky {
+  background:
+    radial-gradient(circle at 22% 22%, #fff5dc 0 2.8vmin, #d7edff48 3vmin, transparent 12vmin),
+    radial-gradient(ellipse at 24% 38%, #39c5be66, transparent 36%),
+    radial-gradient(ellipse at 75% 42%, #8769d466, transparent 44%),
+    linear-gradient(#040923, #19375e 53%, #08132d 78%);
+}
+.winter-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 19% 31%, #ffffffe0, transparent 1.6px) 0 0 / 101px 117px,
+    radial-gradient(circle at 65% 42%, #ffffffa0, transparent 2px) 0 0 / 157px 91px,
+    radial-gradient(circle at 43% 76%, #ffffffbc, transparent 1.3px) 0 0 / 69px 73px;
+}
+
+.toolbar {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + clamp(10px, 2.5vw, 32px));
+  right: clamp(12px, 3vw, 50px);
+  display: flex;
+  z-index: 30;
+}
+.toolbar > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  opacity: .84;
+}
+.toolbar svg { width: 22px; stroke-width: 1.65; }
+.toolbar button, .toolbar select, .toolbar input { cursor: pointer; }
+.toolbar > button:hover, .toolbar > button[aria-pressed=true] { opacity: 1; }
+.toolbar aside {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  color-scheme: dark;
+  color: #eef3fa;
+  background: #101d30;
+  border-radius: 5px;
+  width: min(278px, 90vw);
+  max-height: calc(100dvh - 110px - env(safe-area-inset-top));
+  overflow: auto;
+  padding: 6px 18px;
+  font-size: 14px;
+  box-shadow: 0 12px 38px #02101138;
+}
+.toolbar label, .toolbar aside button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 45px;
+  border-bottom: 1px solid #ffffff1f;
+}
+.toolbar select { text-align: right; padding-block: 8px; }
+.toolbar input { accent-color: #b6cce5; width: 17px; height: 17px; }
+.toolbar aside button:last-child { border: 0; }
+.toolbar aside button:hover { color: #b6cce5; }
+
+.timer-layer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: max(env(safe-area-inset-bottom), 2.6dvh);
+  pointer-events: none;
+  background: linear-gradient(transparent 57%, #040e2440 69%, #030e24bf 82%, #020918f5);
+  transition: opacity .35s;
+}
+
+.countdown { text-align: center; }
+.countdown h1 {
+  font-size: clamp(14px, 1.85dvh, 18px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  color: #ffffffd9;
+}
+.countdown h1:only-child { font-size: clamp(24px, 4dvh, 48px); }
+.clock {
+  display: flex;
+  gap: .55em;
+  align-items: baseline;
+  margin-top: 1.3dvh;
+  font-size: min(9vw, 7dvh, 64px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+.clock small {
+  margin-left: .28em;
+  font-size: max(12px, .39em);
+  letter-spacing: -.035em;
+  color: #ffffffbd;
+}
+@media (max-height: 480px) {
+  .timer-layer { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+.wish-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5dvh;
+  font-size: clamp(13px, 1.7dvh, 15px);
+  color: #ffffffcd;
+  letter-spacing: -.025em;
+}
+.wish-actions button, .share-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 14px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.wish-actions button:first-child { min-width: 12.5em; }
+.wish-actions button:hover { color: white; }
+.wish-actions button + button::before {
+  content: "";
+  width: 1px;
+  height: 13px;
+  margin: 0 7px 0 -14px;
+  background: #ffffff38;
+}
+.share-dialog {
+  pointer-events: auto;
+  margin: auto;
+  width: min(410px, 92vw);
+  max-height: 90dvh;
+  padding: 14px 22px 22px;
+  border-radius: 8px;
+  background: #101d30;
+  color: #f4f7fb;
+  text-align: left;
+  font-size: 14px;
+}
+.share-dialog::backdrop { background: #020813ad; pointer-events: auto; }
+.share-dialog header, .share-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.share-dialog h2 { font-size: 17px; font-weight: 600; }
+.share-dialog header button { margin-right: -14px; }
+.share-dialog textarea {
+  display: block;
+  width: 100%;
+  margin: 10px 0 16px;
+  padding: 12px;
+  border-radius: 4px;
+  background: #081222;
+  border: 1px solid #ffffff29;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.share-url { color: #acbed7; overflow-wrap: anywhere; margin-top: 3px; }
+.share-dialog [role=status]:not(:empty) { margin-top: 12px; color: #ffe0ad; }
+.share-dialog footer { margin-top: 20px; }
+.share-dialog footer button { flex: auto; padding: 0 8px; border-radius: 4px; background: #ffffff12; }
+.share-dialog footer button:last-child { color: #101d30; background: #edf2fa; }
+@media (max-height: 480px) {
+  .wish-actions { margin-top: 0; }
+  .wish-actions button { min-height: 36px; }
+}
